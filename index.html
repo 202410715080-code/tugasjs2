@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Input Data Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 8px;
+            vertical-align: middle;
+        }
+
+        .label {
+            width: 120px;
+            font-weight: bold;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input[type="text"], select {
+            width: 200px;
+            padding: 5px;
+        }
+
+        .btn-kirim {
+            margin-left: 120px;
+            margin-top: 10px;
+            padding: 6px 14px;
+        }
+
+        /* TABLE DATA */
+        .data-table {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .data-table th {
+            background: #eee;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 8px;
+            border-top: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    document.write("Tanggal Hari ini : " + new Date());
+</script>
+<br><br>
+
+<h2>Form Input Data Mahasiswa</h2>
+
+<table border="1">
+    <tr>
+        <td class="label">NIM:</td>
+        <td><input type="text" id="nim" placeholder="Masukkan NIM"></td>
+    </tr>
+
+    <tr>
+        <td class="label">Nama:</td>
+        <td><input type="text" id="nama" placeholder="Masukkan Nama"></td>
+    </tr>
+
+    <tr>
+        <td class="label">Kelas:</td>
+        <td><input type="text" id="kelas" placeholder="Masukkan Kelas"></td>
+    </tr>
+
+    <tr>
+        <td class="label">Gender:</td>
+        <td>
+            <input type="radio" name="gender" value="Laki-laki"> Laki-laki
+            <input type="radio" name="gender" value="Perempuan"> Perempuan
+        </td>
+    </tr>
+
+    <tr>
+        <td class="label">Peminatan:</td>
+        <td>
+            <select id="minat">
+                <option value="">Pilih Peminatan</option>
+                <option>Data Sains</option>
+                <option>Software</option>
+            </select>
+        </td>
+    </tr>
+</table>
+
+<br>
+<button class="btn-kirim" onclick="tambahData()">Kirim</button>
+
+<!-- TABEL -->
+<table class="data-table" width="100%" id="tabelData">
+    <tr>
+        <th>NIM</th>
+        <th>Nama</th>
+        <th>Kelas</th>
+        <th>Gender</th>
+        <th>Peminatan</th>
+    </tr>
+</table>
+
+<script>
+function tambahData() {
+    let nim = document.getElementById("nim").value;
+    let nama = document.getElementById("nama").value;
+    let kelas = document.getElementById("kelas").value;
+    let minat = document.getElementById("minat").value;
+
+    let genderElements = document.getElementsByName("gender");
+    let gender = "";
+    for (let i = 0; i < genderElements.length; i++) {
+        if (genderElements[i].checked) {
+            gender = genderElements[i].value;
+        }
+    }
+
+    if (nim === "" || nama === "" || kelas === "" || gender === "" || minat === "") {
+        alert("Harap isi semua data dengan lengkap.");
+        return;
+    }
+
+    let tabel = document.getElementById("tabelData");
+    let row = tabel.insertRow(-1);
+
+    row.insertCell(0).innerHTML = nim;
+    row.insertCell(1).innerHTML = nama;
+    row.insertCell(2).innerHTML = kelas;
+    row.insertCell(3).innerHTML = gender;
+    row.insertCell(4).innerHTML = minat;
+
+    // Reset form setelah mengirim
+    document.getElementById("nim").value = "";
+    document.getElementById("nama").value = "";
+    document.getElementById("kelas").value = "";
+    document.getElementById("minat").value = "";
+    genderElements.forEach(g => g.checked = false);
+}
+</script>
+
+</body>
+</html>
